@@ -4,95 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Santa wants to know you</title>
-<link rel="preload" as="video" href="jumpscare.mp4" type="video/mp4">
+<link rel="preload" href="jumpscare.mp4" as="video" type="video/mp4">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=IM+Fell+English&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--red:#b92b3a;--pine:#1f6b4f;--gold:#f2b844;--line:#c5d8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--sky:#0c2238;--sky2:#17405a;--ink:#f3f7ff;--card:#123049;--line:#2d5570;--pine:#4fae86}}
+:root{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--line:#c5d8e6;--red:#b92b3a;--pine:#1f6b4f;--gold:#f2b844;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sky:#0c2238;--sky2:#17405a;--ink:#f3f7ff;--card:#123049;--line:#2d5570}}
+body.after{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--line:#c5d8e6}
+body.spooky{--ink:#eadfc4}
 *{box-sizing:border-box}
-html{height:100%}
-body{margin:0;min-height:100%;background:linear-gradient(var(--sky),var(--sky2)) fixed;color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif}
-body.spooky{background:radial-gradient(ellipse at 20% -10%,#ff6a0033,transparent 55%),radial-gradient(ellipse at 85% 0%,#9b4dff26,transparent 50%),linear-gradient(#14061f,#2b1030) fixed}
-main{max-width:520px;margin:auto;padding:16px 16px 40px;position:relative;z-index:1}
-h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.15;margin:16px 0}
-h1{font-size:2.7rem;text-align:center}h2{font-size:1.75rem}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);transition:color 1.5s;font:500 16px/1.55 Nunito,system-ui,sans-serif}
+.bg,#dark,.blackout,#scare,body:after{position:fixed;inset:0}
+.bg{z-index:-2;background:linear-gradient(var(--sky),var(--sky2))}
+#dark{z-index:-1;background:radial-gradient(circle at 50% 5%,#3a1650,#100716 55%,#000);opacity:0;visibility:hidden;transition:opacity 1.5s,visibility 1.5s;font-size:clamp(2rem,11vw,4rem)}
+.spooky #dark{opacity:1;visibility:visible;transition:none}
+#dark span{position:absolute;animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-14px) rotate(6deg)}}
+body:after{content:'';z-index:3;pointer-events:none;background:radial-gradient(ellipse,transparent 50%,#000c);opacity:0;transition:opacity 1.5s}
+body.spooky:after{opacity:1}
+main{max-width:520px;margin:auto;padding:16px 16px 48px;position:relative;z-index:1}
+h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.2;letter-spacing:.3px;margin:18px 0 12px;overflow-wrap:anywhere}
+h1{font-size:clamp(2.1rem,10vw,3rem);text-align:center}h2{font-size:clamp(1.5rem,6.8vw,1.9rem)}
 #lights{display:flex;justify-content:space-between;border-top:2px solid var(--pine);height:22px}
-#lights i{width:9px;height:14px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--line);margin-top:2px}
-#lights i.on{background:var(--c);box-shadow:0 0 9px var(--c);animation:tw 1.8s infinite alternate}
+#lights i{width:8px;height:13px;border-radius:50%/35% 35% 65% 65%;background:var(--line);margin-top:2px;transition:background .4s,box-shadow .4s}
+#lights i.on{background:var(--c);box-shadow:0 0 10px var(--c);animation:tw 1.8s infinite alternate}
+.spooky #lights i.on{background:#ff6a00;box-shadow:0 0 10px #ff6a00}
 @keyframes tw{to{opacity:.55}}
-.in{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateX(30px)}}
-#scene{height:min(90vw,400px);border-radius:28px;overflow:hidden;background:linear-gradient(#7d2d23 72%,#c9733b 72%);margin-top:6px;display:grid;place-items:center;font-size:5rem}
+.in{animation:in .45s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateX(28px)}}
+#scene{height:min(86vw,400px);border-radius:28px;overflow:hidden;background:linear-gradient(#7d2d23 72%,#c9733b 72%);margin-top:6px;display:grid;place-items:center;font-size:4rem;box-shadow:0 16px 36px #14304a33}
 #scene canvas,#scene img{display:block;width:100%;height:100%;object-fit:cover}
-.opts{display:grid;gap:10px}
-button{font:800 1rem Nunito,system-ui,sans-serif;cursor:pointer;border-radius:16px;min-height:52px;padding:12px 16px}
-.o{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left}
-.sel{border-color:var(--red);background:var(--red);color:#fff}
+.opts{display:grid;gap:11px}
+button{font:800 1rem/1.35 Nunito,system-ui,sans-serif;cursor:pointer;border-radius:18px;min-height:52px;padding:13px 18px;transition:transform .18s,box-shadow .18s,background .18s}
+button:active{transform:scale(.97)}
+@media (hover:hover){.o:hover,.go:hover{transform:translateY(-2px);box-shadow:0 8px 18px #14304a2e}}
+.o{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left;box-shadow:0 3px 10px #14304a14}
+.o.sel{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 5px #b92b3a40;animation:pick .35s}
+@keyframes pick{50%{transform:scale(1.035)}}
 .go{background:var(--red);color:#fff;border:0;width:100%;margin-top:14px;box-shadow:0 4px 0 var(--gold)}
-.back{background:none;border:0;color:var(--ink);padding:8px 0}
-input,textarea{width:100%;font:500 1.05rem Nunito,system-ui,sans-serif;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:10px}
-:focus-visible{outline:3px solid var(--gold)}
-.gift{position:relative;width:200px;height:200px;margin:90px auto 30px;cursor:pointer;animation:wob 1.4s ease-in-out infinite}
+.back{background:none;border:0;color:var(--ink);min-width:48px;padding:10px 0}
+input,textarea{width:100%;font:500 1.05rem Nunito,system-ui,sans-serif;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:12px;transition:box-shadow .2s,border-color .2s}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 5px #f2b84455}
+label{display:flex;gap:10px;align-items:center;min-height:48px}label input{width:22px;height:22px;margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gift{position:relative;width:200px;height:200px;margin:90px auto 30px;cursor:pointer;animation:wob 1.6s ease-in-out infinite;filter:drop-shadow(0 16px 14px #0004)}
 .gift i{position:absolute;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red);border-radius:10px}
-.box{inset:50px 10px 0}.lid{inset:25px 0 135px;transition:.8s cubic-bezier(.3,1.6,.5,1);filter:brightness(1.15)}
+.box{inset:50px 10px 0}.lid{inset:25px 0 135px;filter:brightness(1.15);transition:transform .9s cubic-bezier(.3,1.9,.5,1)}
 .lid:before{content:'🎀';position:absolute;top:-48px;left:0;right:0;text-align:center;font-size:52px;font-style:normal}
-.gift.open{animation:none}.open .lid{transform:translateY(-110px) rotate(-24deg)}
-@keyframes wob{50%{transform:rotate(3deg) scale(1.03)}}
-.letter{background:#fffaf0;color:#3a2418;border:3px double var(--red);border-radius:14px;padding:26px 24px;animation:rise .8s ease-out;box-shadow:0 12px 30px #14304a26}
-.letter h2{color:var(--red);text-align:center;margin-top:0}
-@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}}
-.flake,.pop{position:fixed;top:-20px;pointer-events:none;color:#fff;text-shadow:0 0 3px #7aa7c7;animation:fall linear infinite;z-index:2}
+.gift.open{animation:none}.open .lid{transform:translateY(-105px) rotate(-22deg)}
+@keyframes wob{30%{transform:rotate(-3deg)}60%{transform:rotate(3deg) scale(1.04)}}
+.letter{position:relative;margin-top:16px;padding:28px 22px;background-color:#fffaf0;color:#3a2418;border:4px double var(--red);border-radius:18px;box-shadow:0 14px 34px #14304a2b;font:clamp(1.05rem,4.7vw,1.22rem)/1.65 'IM Fell English',serif;letter-spacing:.2px;clip-path:var(--flat);transition:all 1.5s ease;animation:appear .9s}
+.spooky .letter{background-color:#a48a58;color:#140800;border-color:transparent;border-radius:0;clip-path:var(--torn);transform:rotate(-1.6deg)}
+.letter:before,.letter:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.5s}
+.letter:before{background:radial-gradient(circle at 14% 16%,#3b2208aa 0 4%,transparent 16%),radial-gradient(circle at 90% 68%,#5a100899 0 4%,transparent 17%),radial-gradient(circle at 68% 5%,#26290888,transparent 22%),radial-gradient(circle at 25% 88%,#4a2a0a77,transparent 20%)}
+.letter:after{box-shadow:inset 0 0 55px 14px #2a1203cc}
+.spooky .letter:before,.spooky .letter:after{opacity:1}
+.letter p,.letter h2{position:relative;z-index:1}.letter h2{color:var(--red);text-align:center}
+@keyframes appear{from{opacity:0}}
+.ln{opacity:0;visibility:hidden;transform:translateY(12px);filter:blur(5px);transition:opacity .9s,visibility .9s,transform .9s,filter .9s}
+.ln.on{opacity:1;visibility:visible;transform:none;filter:none}
+.flake,.pop{position:fixed;top:-30px;pointer-events:none;color:#fff;text-shadow:0 0 3px #7aa7c7;animation:fall linear infinite;z-index:2}
 .pop{animation:fall 2.5s ease-in forwards;color:var(--gold)}
-@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
-#dark{position:fixed;inset:0;background:radial-gradient(circle at 50% 8%,#3a1650,#0d0612 55%,#000);opacity:0;pointer-events:none;transition:opacity 3.5s}
-.spooky{--ink:#e8dcc0}.spooky #dark{opacity:1;transition:none}
-.spooky #lights i.on{background:#ff6a00;box-shadow:0 0 9px #ff6a00}
-#scare{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#f22;font:800 3rem Nunito,sans-serif;text-align:center}
-#scare img,#scare video{width:min(100%,720px);max-height:72vh;object-fit:contain;border-radius:12px}
-.letter{position:relative;overflow:hidden;font:1.2rem/1.55 'IM Fell English',serif;transition:background-color 1.8s,color 1.8s,border-color 1.8s,transform 1.8s,border-radius 1.8s,box-shadow 1.8s}
-.letter:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s;background:radial-gradient(circle at 12% 18%,#3b220899 0 5%,transparent 17%),radial-gradient(circle at 90% 70%,#5a100899 0 4%,transparent 18%),radial-gradient(circle at 70% 6%,#26290877,transparent 22%),radial-gradient(ellipse,transparent 50%,#1c0d03cc)}
-.spooky .letter{background:radial-gradient(circle at 15% 20%,#120701cc 0 8%,transparent 22%),radial-gradient(circle at 85% 75%,#0a0401dd 0 9%,transparent 26%),radial-gradient(circle at 70% 10%,#2c0a03bb 0 7%,transparent 20%),linear-gradient(160deg,#6b5228,#463114 60%,#2c1c07);color:#120701;border:0;border-radius:2px;transform:rotate(-1.2deg);box-shadow:0 18px 28px #000c;clip-path:polygon(2% 3%,12% 1%,28% 2.5%,45% .8%,62% 2%,80% 1%,97% 3%,99% 12%,97.5% 28%,99.5% 45%,98% 62%,99% 80%,97% 96%,82% 98.5%,65% 97%,48% 99%,30% 97.5%,14% 99%,3% 96%,1% 82%,2.5% 63%,.8% 45%,2% 28%,1% 12%)}
-.spooky .letter:before{opacity:1}
-.ln{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}.ln.on{opacity:1;visibility:visible}
-button{transition:transform .15s,box-shadow .15s,background-color .2s,border-color .2s}
-.o:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 4px 14px #0009}
-.o:active,.go:active{transform:translateY(1px) scale(.99)}
-.sel{box-shadow:0 0 0 3px #f2b84466,0 6px 18px #14304a22}
-.go{box-shadow:0 4px 0 var(--gold)}
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2b84444}
-h1{font-size:clamp(1.9rem,9vw,2.7rem);overflow-wrap:break-word}
-#scene{border:2px solid var(--line);box-shadow:0 8px 28px #14304a1f}
-.bg{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-body.spooky .bg{display:block}
-.bg span{position:absolute;filter:drop-shadow(0 6px 12px #000);opacity:.55}
-.bg .pumpkin{left:2%;bottom:3%;font-size:clamp(48px,10vw,96px)}
-.bg .moon{right:3%;top:2%;font-size:clamp(40px,8vw,72px);opacity:.35}
-.bg .ghost{right:5%;bottom:14%;font-size:clamp(36px,7vw,64px);animation:floaty 5s ease-in-out infinite}
-.bg .bat{left:6%;top:6%;font-size:clamp(28px,6vw,52px);animation:floaty 4s ease-in-out infinite}
-@keyframes floaty{50%{transform:translateY(-12px) rotate(-4deg)}}
-.save-note{font-size:.82rem;opacity:.75;text-align:center;margin-top:14px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flake,.pop{display:none}}
+@keyframes fall{to{transform:translate(var(--dx,30px),112vh) rotate(360deg)}}
+.blackout{z-index:8;background:#000;opacity:0;pointer-events:none}
+.out .blackout{pointer-events:auto;animation:die 1.4s forwards;backdrop-filter:grayscale(1)}
+@keyframes die{18%{opacity:.7}32%{opacity:.15}55%{opacity:.85}70%{opacity:.45}100%{opacity:1}}
+#scare{z-index:10;background:#000;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+#scare.on{opacity:1;visibility:visible;transition:none}
+#scare video{width:100%;height:100%;min-height:0;object-fit:cover}
+.boo{position:absolute;top:calc(6% + env(safe-area-inset-top,0px));font:800 clamp(3.5rem,22vw,9rem)/1 Nunito,sans-serif;color:#fff;text-shadow:0 0 18px #f22,0 6px 0 #600;white-space:nowrap}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,#000 78%)}
+.on video{animation:punch .5s cubic-bezier(.2,1.5,.4,1)}@keyframes punch{from{transform:scale(1.7)}}
+.on .boo{animation:slam .4s cubic-bezier(.2,1.6,.4,1),shake .35s .4s 4}
+@keyframes slam{from{transform:scale(3.5);opacity:0}}
+@keyframes shake{25%{transform:translate(-7px,3px) rotate(-3deg)}75%{transform:translate(7px,-3px) rotate(3deg)}}
+.on .vig{animation:close 3.5s ease-in both}@keyframes close{from{transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.flake,.pop{display:none}.out .blackout{opacity:1}}
 </style>
 </head>
 <body>
-<div id="dark"></div>
-<div class="bg" aria-hidden="true"><span class="moon">🌕</span><span class="bat">🦇</span><span class="ghost">👻</span><span class="pumpkin">🎃</span></div>
-<main><div id="lights"></div><div id="scene"></div><div id="app" aria-live="polite"></div></main>
+<div class="bg"></div>
+<div id="dark" aria-hidden="true"><span style="top:6%;right:6%">🌕</span><span style="bottom:3%;left:4%">🎃</span><span style="bottom:6%;right:6%">🎃</span><span style="top:16%;left:2%">🕸️</span><span style="top:48%;right:1%">👻</span><span style="top:36%;left:1%">🦇</span></div>
+<main><div id="lights" aria-hidden="true"></div><div id="scene" role="img" aria-label="Santa beside a Christmas tree and fireplace"></div><div id="app" aria-live="polite"></div></main>
+<div class="blackout"></div>
+<div id="scare"><video src="jumpscare.mp4" preload="auto" muted playsinline></video><i class="vig"></i><b class="boo">BOO! 👻</b></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// Creator-only saving: paste YOUR form endpoint (e.g. https://formspree.io/f/xxxx) and each
-// finished response is sent there automatically. Empty = nothing is sent anywhere.
+// Inactive saver: a silent no-op while ENDPOINT is empty.
 const ENDPOINT='';
-// Optional: put a licensed hero picture next to this file and write its name here.
+// Optional: a licensed hero picture placed next to this file.
 const HERO_IMAGE='';
-// JUMPSCARE VIDEO (21-26s clip minus first 1.5s, with sound — a GIF can't carry audio): keep next to index.html
-const SCARE_VIDEO='jumpscare.mp4';
 const SCARE_MS=3500;
-// Preload the clip as soon as the page opens so the jumpscare is instant when the gift is tapped.
-const scareVideo=document.createElement('video');
-scareVideo.src=SCARE_VIDEO;scareVideo.preload='auto';scareVideo.muted=true;scareVideo.playsInline=true;scareVideo.style.display='none';
-document.body.append(scareVideo);scareVideo.load();
-let startedAt='',saved=false,audioCtx=null;
-function blip(freq=520){try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.1)}catch(e){}}
 
 const Q=`If the sky changed colour tomorrow, what would you want it to be?|Lavender|Pastel pink|Deep purple|Emerald green|Golden yellow|Crimson red|Sunset orange
 Which one power would you want Santa to give you?|Mind reading|Teleportation|Time control|Invisibility|Truth detection|Healing|Future vision|Shapeshifting|Super intelligence|Luck control|Talking to animals|Memory control
@@ -111,7 +111,7 @@ Your closest friend has been talking behind your back. What do you do?|Confront 
 You can know one thing about your future. Which?|How much money I’ll earn|Who I’ll marry|How long my parents will live|Whether I’ll be successful|Where I’ll live in 10 years|Whether I’ll be truly happy|The biggest mistake I’ll make
 On a crowded Indian train, nobody offers an elderly person a seat. What do you do?|Give them my seat immediately|Ask someone else to give theirs|Help them find a seat|Ignore it, everyone is tired|Wait to see if someone helps first
 Your best friend tells you they like someone. Days later, you realise you like that person too. What now?|Keep it to myself, friendship matters more|Tell my friend honestly|Ask if they’d mind me pursuing|Talk normally, make no move|Step back and see if it fades|Try to move on|Tell that person, even if it gets awkward|Let things happen naturally
-One person must answer one question of yours honestly. Whom do you choose?|Mother: what she really thinks of me|Father: what I never dared to ask|Sibling: what they think of me|Best friend: do I matter as much to them?|Someone I like: how they feel|Someone from my past: why it ended|Someone who dislikes me: why|Closest friend: have they hidden something?|Someone who passed away: what I never got to ask
+One person must answer one question of yours honestly. Whom do you choose?|Mom: what she really thinks of me|Dad: what I never dared to ask|Sibling: what they think of me|Best friend: do I matter as much to them?|Someone I like: how they feel|Someone from my past: why it ended|Someone who dislikes me: why|Closest friend: have they hidden something?|Someone who passed away: what I never got to ask
 You can change one thing about the world. What?|No more poverty|No more serious diseases|Nobody can lie or deceive|Equal opportunities for all|Nobody ever feels lonely|No child is ever abused or neglected|Nobody loses someone they love|Quality education for all|Nobody goes hungry|No judging by looks, caste or money|Everyone can understand each other’s feelings|No crimes born of desperation
 Last one. What should Santa leave at your doorstep this year?|A plane ticket|A new phone or laptop|A puppy or kitten|Great results|A bag of money|One long, deep sleep|Someone I miss|Peace of mind|A big surprise|A little more love`.split('\n').map(l=>l.split('|'));
 [[2,'Why would I tell you? 🙄'],[3,'I’d never tell you 🤐'],[5,'Stop asking weird, uncomfortable questions 😒'],[10,'Next question, please 😐'],[12,'Stop asking personal questions 😠'],[13,'That’s none of your business 😤'],[14,'Why do you even want to know? 🤨'],[16,'I’d never tell you 🤐'],[17,'Stop asking weird, uncomfortable questions 😒']].forEach(([n,t])=>Q[n].push(t));
@@ -121,76 +121,101 @@ Which home would you secretly love?|A treehouse|A houseboat|A hill cottage|A gla
 Which world would you jump into for a week?|A wizard school|A superhero city|An anime world|An ancient kingdom|A future with robots|A pirate ship|A cosy village|Inside a video game
 Which weather matches your soul?|Heavy rain|A foggy winter morning|Golden evening sun|A thunderstorm|Light snowfall|A breezy spring day|A clear starry night|Peak summer`.split('\n').map(l=>l.split('|')));
 
-const app=document.getElementById('app'),L=document.getElementById('lights'),S=document.getElementById('scene');
-let name='',i=-1,ans=[],note='',busy=false,opened=false;
+const app=document.getElementById('app'),L=document.getElementById('lights'),S=document.getElementById('scene'),O=document.getElementById('scare'),V=O.querySelector('video'),B=document.body;
+let name='',i=-1,ans=[],note='',busy=false,opened=false,consent=false,startedAt='';
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
-Q.forEach((q,n)=>{const b=el('i');b.style.setProperty('--c',['#e8434f','#f2b844','#3fbf7f','#4aa8ff'][n%4]);L.append(b)});
+Q.forEach((q,n)=>{const b=el('i');b.style.setProperty('--c',['#e8434f','#f2b844','#3fbf7f','#4aa8ff'][n%4]);b.style.animationDelay=n*.13+'s';L.append(b)});
+const lit=()=>{const c=ans.filter(Boolean).length;[...L.children].forEach((b,n)=>b.classList.toggle('on',n<c))};
 
-function answers(){return Q.map((q,n)=>`${n+1}. ${q[0]}\n→ ${ans[n]||''}`).join('\n\n')}
-function saveResponses(){
- if(saved)return;saved=true;
- const finishedAt=new Date().toISOString();
- const clean=(name||'user').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'user';
- let n=0;try{n=+(localStorage.getItem('save:'+clean)||0);localStorage.setItem('save:'+clean,n+1)}catch(e){}
- const slug=`abc-${clean}${n?'-'+n:''}-xyz`;
- const payload={slug,nickname:name,startedAt:startedAt||finishedAt,finishedAt,answers:ans.slice(),note,message:answers()};
- if(!ENDPOINT)return;
- fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)}).catch(()=>{});
+let ac;
+function tone(f,d=.12,to=f,type='sine',vol=.05){try{
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const jingle=()=>{tone(1047);setTimeout(()=>tone(1319),70)};
+
+// Runs only if ENDPOINT is set AND the visitor ticked the box.
+function save(){
+ if(!ENDPOINT||!consent)return;
+ const nick=name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')||'friend';let n=0;
+ try{n=+localStorage.getItem('runs-'+nick)||0;localStorage.setItem('runs-'+nick,n+1)}catch(e){}
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({slug:`abc-${nick}${n?'-'+n:''}-xyz`,nickname:name,startedAt,finishedAt:new Date().toISOString(),answers:Q.map((q,k)=>({question:q[0],answer:ans[k]||''})),note})}).catch(()=>{});
+}
+function mood(on){
+ B.classList.toggle('spooky',on);if(!on)B.classList.add('after');
+ document.querySelectorAll('.pop').forEach(p=>p.remove());
+ document.querySelectorAll('.flake').forEach(f=>f.textContent=on?'🦇':'❄');
+}
+function scare(){
+ mood(true);B.classList.remove('out');O.classList.add('on');
+ V.currentTime=0;V.muted=false;V.play().catch(()=>{V.muted=true;V.play().catch(()=>{})});
+ setTimeout(()=>{V.pause();V.muted=true;opened=true;scrollTo(0,0);show();O.classList.remove('on')},SCARE_MS);
+}
+function unwrap(g){
+ if(busy)return;busy=true;tone(220,.35,165);
+ // unlock the video's sound while we still have the tap
+ V.muted=false;V.play().catch(()=>{});V.pause();
+ g.classList.add('open');
+ for(let n=0;n<36;n++){const p=el('span',n%2?'✦':'❄','pop');p.style.left=Math.random()*96+'%';p.style.animationDelay=Math.random()*.5+'s';B.append(p)}
+ setTimeout(()=>{B.classList.add('out');tone(75,.7,40)},1500);
+ setTimeout(scare,3400);
+}
+function reset(){
+ i=-1;ans=[];name=note=startedAt='';opened=consent=false;B.classList.remove('spooky','after','out');
+ document.querySelectorAll('.flake').forEach(f=>f.textContent='❄');scrollTo(0,0);show();
 }
 function show(){
  busy=false;app.textContent='';const s=el('section','','in');app.append(s);
- S.style.display=i<0?'':'none';
- [...L.children].forEach((b,n)=>b.classList.toggle('on',n<ans.filter(Boolean).length));
- const add=(...x)=>s.append(...x),btn=(t,c,f)=>{const b=el('button',t,c);b.onclick=e=>{blip(c.startsWith('o')?560:c==='go'?430:340);f(e)};return b},go=d=>{i+=d;show();scrollTo(0,0)};
+ S.style.display=i<0?'':'none';lit();
+ const add=(...x)=>s.append(...x),btn=(t,c,f)=>{const b=el('button',t,c);b.type='button';b.onclick=f;return b},go=d=>{i+=d;show();scrollTo(0,0)};
+ const back=()=>{const b=btn('← Back','back',()=>{tone(392);go(-1)});b.setAttribute('aria-label','Go back');return b};
  if(i<0){const f=el('input');f.placeholder='Your nickname';f.maxLength=24;f.value=name;f.setAttribute('aria-label','Your nickname');
-  const g=()=>{name=f.value.trim();if(name){if(!startedAt)startedAt=new Date().toISOString();go(1)}else f.focus()};f.onkeydown=e=>{if(e.key==='Enter')g()};
-  add(el('h1','Santa wants to know you'),f,btn('Start unwrapping','go',g));
-  if(ENDPOINT)add(el('p','Your answers are saved privately for the person who shared this quiz.','save-note'));}
+  const g=()=>{name=f.value.trim();if(!name)return f.focus();startedAt=new Date().toISOString();tone(784);go(1)};f.onkeydown=e=>{if(e.key==='Enter')g()};
+  add(el('h1','Santa wants to know you'),f,btn('Start unwrapping','go',g));}
  else if(i<Q.length){const[t,...o]=Q[i],g=el('div','','opts'),f=el('input');
-  let selected=o.includes(ans[i])?ans[i]:'';
-  const pick=(v,b)=>{selected=v;f.value='';[...g.children].forEach(x=>x.classList.toggle('sel',x===b))};
-  o.forEach(v=>g.append(btn(v,'o'+(ans[i]===v?' sel':''),e=>pick(v,e.currentTarget))));
-  f.placeholder='Or write your own answer…';f.setAttribute('aria-label','Your own answer');f.maxLength=300;f.value=o.includes(ans[i])?'':ans[i]||'';
-  f.oninput=()=>{if(f.value.trim()){selected='';[...g.children].forEach(x=>x.classList.remove('sel'))}};
-  const own=btn('Next','go',()=>{const v=f.value.trim();if(v)ans[i]=v;else if(selected)ans[i]=selected;else return f.focus();go(1)});f.onkeydown=e=>{if(e.key==='Enter')own.click()};
-  add(btn('← Back','back',()=>go(-1)),el('h2',t),g,f,own);}
+  const mark=v=>[...g.children].forEach(b=>{const on=b.textContent===v;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  o.forEach(v=>g.append(btn(v,'o',()=>{ans[i]=v;f.value='';mark(v);lit();jingle()})));
+  mark(ans[i]);f.value=o.includes(ans[i])?'':ans[i]||'';
+  f.placeholder='Or write your own answer…';f.maxLength=300;f.setAttribute('aria-label','Your own answer');
+  f.oninput=()=>{ans[i]=f.value.trim();mark(null);lit()};
+  const next=()=>{if(!ans[i])return f.focus();tone(784);go(1)};f.onkeydown=e=>{if(e.key==='Enter')next()};
+  add(back(),el('h2',t),g,f,btn('Next','go',next),el('p',`Question ${i+1} of ${Q.length}`));}
  else if(i===Q.length){const f=el('textarea');f.rows=5;f.value=note;f.placeholder='Anything you want to say…';f.setAttribute('aria-label','Your note');f.oninput=()=>note=f.value;
-  add(btn('← Back','back',()=>go(-1)),el('h2',`${name}, leave a little note before you go`),f,btn('Wrap my gift 🎁','go',()=>go(1)));}
+  add(back(),el('h2',`${name}, leave a little note before you go`),f);
+  if(ENDPOINT){const l=el('label'),c=el('input');c.type='checkbox';c.checked=consent;c.onchange=()=>consent=c.checked;l.append(c,'Let whoever sent me this keep my answers');add(l)}
+  add(btn('Wrap my gift 🎁','go',()=>{tone(784);save();go(1)}));}
  else if(!opened){const g=el('div','','gift');g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label','Unwrap your gift');g.append(el('i','','box'),el('i','','lid'));
-  g.onclick=()=>{if(busy)return;busy=true;blip(180);g.classList.add('open');
-   for(let n=0;n<40;n++){const p=el('span',n%2?'✦':'❄','pop');p.style.left=Math.random()*96+'%';p.style.animationDelay=Math.random()+'s';document.body.append(p);setTimeout(()=>p.remove(),3800)}
-   setTimeout(()=>scare(()=>{opened=true;show()}),900)};
-  g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.click()}};
+  g.onclick=()=>unwrap(g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();unwrap(g)}};
   add(el('h1','Santa wrapped something for you'),g,el('p','Tap the gift to unwrap it.'));}
  else ending(add,btn);
 }
-function mood(on){document.body.classList.toggle('spooky',on);document.querySelectorAll('.flake').forEach(f=>f.textContent=on?'🦇':'❄')}
-function scare(done){
- mood(true);const o=el('div');o.id='scare';const m=scareVideo;
- m.onerror=()=>m.remove();
- o.append(el('div','👻 BOO!'),m);document.body.append(o);scrollTo(0,0);
- m.style.display='';m.muted=false;try{m.currentTime=0}catch(e){}
- m.play().catch(()=>{m.muted=true;m.play().catch(()=>{})});
- setTimeout(()=>{o.remove();done()},SCARE_MS);
+function edge(torn){
+ const N=14,pts=[],j=()=>torn?Math.round(2+Math.random()*10)+'px':'-40px',far=()=>`calc(100% - ${j()})`,at=k=>k*100/N+'%';
+ for(let k=0;k<=N;k++)pts.push(at(k)+' '+j());
+ for(let k=0;k<=N;k++)pts.push(far()+' '+at(k));
+ for(let k=N;k>=0;k--)pts.push(at(k)+' '+far());
+ for(let k=N;k>=0;k--)pts.push(j()+' '+at(k));
+ return`polygon(${pts})`;
 }
 function ending(add,btn){
- saveResponses();
- const c=el('div','','letter'),line=(t,x,tag='p')=>{const e=el(tag,x,'ln');t.append(e);return e};
+ const c=el('div','','letter');c.style.setProperty('--torn',edge(true));c.style.setProperty('--flat',edge(false));
+ const line=(x,tag='p')=>{const e=el(tag,x,'ln');c.append(e);return e};
  c.append(el('p',`Dear ${name},`));
  const lines=['Wake up to reality.',
   'Santa is not real, and the whimsical fantasy you’ve so desperately clung to is nothing more than an exercise in futile wishful thinking.',
   'No benevolent old man is traversing the globe to fulfil your innermost desires, no reindeer are defying the laws of physics, and no miraculous intervention is forthcoming.',
   'The world owes you neither magic nor miracles…',
-  'Instead, this Christmas, take the utmost care of your family and your loved ones and, above all else, yourself.'].map(x=>line(c,x));
+  'Instead, this Christmas, take the utmost care of your family and your loved ones and, above all else, yourself.'].map(x=>line(x));
  const turn=lines[4];
- lines.push(line(c,'HAPPY Merry Christmas! 🎄','h2'));
- const end=el('div','','ln');
- end.append(btn('Start again','back',()=>{i=-1;ans=[];note=name='';opened=false;saved=false;startedAt='';show()}));
- lines.push(end);add(c,end);
- let n=0;(function next(){const e=lines[n++];if(!e)return;e.classList.add('on');
-  if(e===turn)mood(false);
+ lines.push(line('HAPPY Merry Christmas! 🎄','h2'));
+ const again=btn('Start again','go ln',()=>{tone(392);reset()});lines.push(again);add(c,again);
+ tone(110,.9,70,'triangle',.025);
+ let n=0;setTimeout(function next(){const e=lines[n++];if(!e)return;e.classList.add('on');
+  if(e===turn){mood(false);jingle()}
   e.scrollIntoView({block:'nearest',behavior:'smooth'});
-  setTimeout(next,350+e.textContent.split(' ').length*110)})();
+  setTimeout(next,500+e.textContent.split(' ').length*110)},900);
 }
 
 function hero(){
@@ -243,7 +268,7 @@ function hero(){
   fire.forEach((f,n)=>f.scale.y=1+(calm?0:Math.sin(k*9+n*2)*.15));
   R.render(sc,cam)})();
 }
-for(let n=0;n<22;n++){const f=el('span','❄','flake');f.style.cssText=`left:${Math.random()*96}%;font-size:${8+Math.random()*12}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.append(f)}
+for(let n=0;n<28;n++){const f=el('span','❄','flake');f.setAttribute('aria-hidden','true');f.style.cssText=`left:${Math.random()*96}%;font-size:${7+Math.random()*15}px;opacity:${.45+Math.random()*.55};--dx:${Math.random()*90-45}px;animation-duration:${7+Math.random()*11}s;animation-delay:-${Math.random()*16}s`;B.append(f)}
 show();hero();
 </script>
 </body>
