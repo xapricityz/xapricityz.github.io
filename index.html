@@ -7,12 +7,12 @@
 <link rel="preload" href="jumpscare.mp4" as="video" type="video/mp4">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=IM+Fell+English&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--line:#c5d8e6;--red:#b92b3a;--pine:#1f6b4f;--gold:#f2b844;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--line:#c5d8e6;--red:#b92b3a;--pine:#1f6b4f;--gold:#f2b844;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root{--sky:#0c2238;--sky2:#17405a;--ink:#f3f7ff;--card:#123049;--line:#2d5570}}
 body.after{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--line:#c5d8e6}
 body.spooky{--ink:#eadfc4}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);transition:color 1.5s;font:500 16px/1.55 Nunito,system-ui,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;overscroll-behavior-y:none;color:var(--ink);transition:color 1.5s;font:500 16px/1.55 Nunito,system-ui,sans-serif}
 .bg,#dark,.blackout,#scare,body:after{position:fixed;inset:0}
 .bg{z-index:-2;background:linear-gradient(var(--sky),var(--sky2))}
 #dark{z-index:-1;background:radial-gradient(circle at 50% 5%,#3a1650,#100716 55%,#000);opacity:0;visibility:hidden;transition:opacity 1.5s,visibility 1.5s;font-size:clamp(2rem,11vw,4rem)}
@@ -21,7 +21,7 @@ body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);transition:col
 @keyframes bob{to{transform:translateY(-14px) rotate(6deg)}}
 body:after{content:'';z-index:3;pointer-events:none;background:radial-gradient(ellipse,transparent 50%,#000c);opacity:0;transition:opacity 1.5s}
 body.spooky:after{opacity:1}
-main{max-width:520px;margin:auto;padding:16px 16px 48px;position:relative;z-index:1}
+main{max-width:520px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
 h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.2;letter-spacing:.3px;margin:18px 0 12px;overflow-wrap:anywhere}
 h1{font-size:clamp(2.1rem,10vw,3rem);text-align:center}h2{font-size:clamp(1.5rem,6.8vw,1.9rem)}
 #lights{display:flex;justify-content:space-between;border-top:2px solid var(--pine);height:22px}
@@ -77,6 +77,7 @@ label{display:flex;gap:10px;align-items:center;min-height:48px}label input{width
 @keyframes slam{from{transform:scale(3.5);opacity:0}}
 @keyframes shake{25%{transform:translate(-7px,3px) rotate(-3deg)}75%{transform:translate(7px,-3px) rotate(3deg)}}
 .on .vig{animation:close 3.5s ease-in both}@keyframes close{from{transform:scale(1.8)}}
+@media (max-height:720px){#scene{height:min(44vh,300px);height:min(44dvh,300px)}h1,h2{margin:10px 0 8px}.gift{margin:28px auto 16px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.flake,.pop{display:none}.out .blackout{opacity:1}}
 </style>
 </head>
