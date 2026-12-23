@@ -37,8 +37,8 @@ input,textarea{width:100%;font:500 1.05rem Nunito,system-ui,sans-serif;padding:1
 .lid:before{content:'🎀';position:absolute;top:-48px;left:0;right:0;text-align:center;font-size:52px;font-style:normal}
 .gift.open{animation:none}.open .lid{transform:translateY(-110px) rotate(-24deg)}
 @keyframes wob{50%{transform:rotate(3deg) scale(1.03)}}
-.letter{background:radial-gradient(circle at 15% 20%,#b98d4a55 0 6%,transparent 18%),radial-gradient(circle at 85% 75%,#a87c3a44 0 7%,transparent 22%),radial-gradient(circle at 70% 10%,#c49a5738 0 5%,transparent 16%),linear-gradient(160deg,#f6e7c1,#ecd9a8 55%,#dfc48a);color:#3a2418;border:0;border-radius:2px;padding:34px 30px;animation:rise .8s ease-out;clip-path:polygon(2% 3%,12% 1%,28% 2.5%,45% .8%,62% 2%,80% 1%,97% 3%,99% 12%,97.5% 28%,99.5% 45%,98% 62%,99% 80%,97% 96%,82% 98.5%,65% 97%,48% 99%,30% 97.5%,14% 99%,3% 96%,1% 82%,2.5% 63%,.8% 45%,2% 28%,1% 12%);filter:drop-shadow(0 14px 24px #14304a33)}
-.letter h2{color:#3d0a00;text-shadow:0 1px 0 #c9a45c66;text-align:center;margin-top:0}
+.letter{background:#fffaf0;color:#3a2418;border:3px double var(--red);border-radius:14px;padding:26px 24px;animation:rise .8s ease-out;box-shadow:0 12px 30px #14304a26}
+.letter h2{color:var(--red);text-align:center;margin-top:0}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}}
 .flake,.pop{position:fixed;top:-20px;pointer-events:none;color:#fff;text-shadow:0 0 3px #7aa7c7;animation:fall linear infinite;z-index:2}
 .pop{animation:fall 2.5s ease-in forwards;color:var(--gold)}
@@ -48,9 +48,9 @@ input,textarea{width:100%;font:500 1.05rem Nunito,system-ui,sans-serif;padding:1
 .spooky #lights i.on{background:#ff6a00;box-shadow:0 0 9px #ff6a00}
 #scare{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#f22;font:800 3rem Nunito,sans-serif;text-align:center}
 #scare img,#scare video{width:min(100%,720px);max-height:72vh;object-fit:contain;border-radius:12px}
-.letter{position:relative;overflow:hidden;font:1.2rem/1.55 'IM Fell English',serif;transition:background-color 3.5s,color 3.5s,border-color 3.5s,transform 3.5s}
-.letter:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 3.5s;background:radial-gradient(circle at 12% 18%,#3b220899 0 5%,transparent 17%),radial-gradient(circle at 90% 70%,#5a100899 0 4%,transparent 18%),radial-gradient(circle at 70% 6%,#26290877,transparent 22%),radial-gradient(ellipse,transparent 50%,#1c0d03cc)}
-.spooky .letter{background:radial-gradient(circle at 15% 20%,#120701cc 0 8%,transparent 22%),radial-gradient(circle at 85% 75%,#0a0401dd 0 9%,transparent 26%),radial-gradient(circle at 70% 10%,#2c0a03bb 0 7%,transparent 20%),linear-gradient(160deg,#6b5228,#463114 60%,#2c1c07);color:#120701;transform:rotate(-1.2deg)}
+.letter{position:relative;overflow:hidden;font:1.2rem/1.55 'IM Fell English',serif;transition:background-color 1.8s,color 1.8s,border-color 1.8s,transform 1.8s,border-radius 1.8s,box-shadow 1.8s}
+.letter:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s;background:radial-gradient(circle at 12% 18%,#3b220899 0 5%,transparent 17%),radial-gradient(circle at 90% 70%,#5a100899 0 4%,transparent 18%),radial-gradient(circle at 70% 6%,#26290877,transparent 22%),radial-gradient(ellipse,transparent 50%,#1c0d03cc)}
+.spooky .letter{background:radial-gradient(circle at 15% 20%,#120701cc 0 8%,transparent 22%),radial-gradient(circle at 85% 75%,#0a0401dd 0 9%,transparent 26%),radial-gradient(circle at 70% 10%,#2c0a03bb 0 7%,transparent 20%),linear-gradient(160deg,#6b5228,#463114 60%,#2c1c07);color:#120701;border:0;border-radius:2px;transform:rotate(-1.2deg);box-shadow:0 18px 28px #000c;clip-path:polygon(2% 3%,12% 1%,28% 2.5%,45% .8%,62% 2%,80% 1%,97% 3%,99% 12%,97.5% 28%,99.5% 45%,98% 62%,99% 80%,97% 96%,82% 98.5%,65% 97%,48% 99%,30% 97.5%,14% 99%,3% 96%,1% 82%,2.5% 63%,.8% 45%,2% 28%,1% 12%)}
 .spooky .letter:before{opacity:1}
 .ln{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}.ln.on{opacity:1;visibility:visible}
 button{transition:transform .15s,box-shadow .15s,background-color .2s,border-color .2s}
