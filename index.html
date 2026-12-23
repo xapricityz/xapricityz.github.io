@@ -7,11 +7,12 @@
 <link rel="preload" as="video" href="jumpscare.mp4" type="video/mp4">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=IM+Fell+English&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#14061f;--sky2:#2b1030;--ink:#f3e7cf;--card:#27102f;--red:#ff6a00;--pine:#9b4dff;--gold:#ff9e2c;--line:#5a2a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--sky:#0d0316;--sky2:#1d0a26;--ink:#f3e7cf;--card:#1e0b26;--line:#4a2340}}
+:root{--sky:#dcebf5;--sky2:#f6fbff;--ink:#14304a;--card:#fff;--red:#b92b3a;--pine:#1f6b4f;--gold:#f2b844;--line:#c5d8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sky:#0c2238;--sky2:#17405a;--ink:#f3f7ff;--card:#123049;--line:#2d5570;--pine:#4fae86}}
 *{box-sizing:border-box}
 html{height:100%}
-body{margin:0;min-height:100%;background:radial-gradient(ellipse at 20% -10%,#ff6a0033,transparent 55%),radial-gradient(ellipse at 85% 0%,#9b4dff26,transparent 50%),linear-gradient(var(--sky),var(--sky2)) fixed;color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif}
+body{margin:0;min-height:100%;background:linear-gradient(var(--sky),var(--sky2)) fixed;color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif}
+body.spooky{background:radial-gradient(ellipse at 20% -10%,#ff6a0033,transparent 55%),radial-gradient(ellipse at 85% 0%,#9b4dff26,transparent 50%),linear-gradient(#14061f,#2b1030) fixed}
 main{max-width:520px;margin:auto;padding:16px 16px 40px;position:relative;z-index:1}
 h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.15;margin:16px 0}
 h1{font-size:2.7rem;text-align:center}h2{font-size:1.75rem}
@@ -33,10 +34,10 @@ input,textarea{width:100%;font:500 1.05rem Nunito,system-ui,sans-serif;padding:1
 .gift{position:relative;width:200px;height:200px;margin:90px auto 30px;cursor:pointer;animation:wob 1.4s ease-in-out infinite}
 .gift i{position:absolute;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red);border-radius:10px}
 .box{inset:50px 10px 0}.lid{inset:25px 0 135px;transition:.8s cubic-bezier(.3,1.6,.5,1);filter:brightness(1.15)}
-.lid:before{content:'🎃';position:absolute;top:-48px;left:0;right:0;text-align:center;font-size:52px;font-style:normal}
+.lid:before{content:'🎀';position:absolute;top:-48px;left:0;right:0;text-align:center;font-size:52px;font-style:normal}
 .gift.open{animation:none}.open .lid{transform:translateY(-110px) rotate(-24deg)}
 @keyframes wob{50%{transform:rotate(3deg) scale(1.03)}}
-.letter{background:radial-gradient(circle at 15% 20%,#3b220866 0 6%,transparent 18%),radial-gradient(circle at 85% 75%,#1c0d03aa 0 7%,transparent 22%),radial-gradient(circle at 70% 10%,#5a100866 0 5%,transparent 16%),linear-gradient(160deg,#8a6d3d,#6e5227 55%,#4e3818);color:#201304;border:0;border-radius:2px;padding:34px 30px;animation:rise .8s ease-out;clip-path:polygon(2% 3%,12% 1%,28% 2.5%,45% .8%,62% 2%,80% 1%,97% 3%,99% 12%,97.5% 28%,99.5% 45%,98% 62%,99% 80%,97% 96%,82% 98.5%,65% 97%,48% 99%,30% 97.5%,14% 99%,3% 96%,1% 82%,2.5% 63%,.8% 45%,2% 28%,1% 12%);filter:drop-shadow(0 18px 28px #000c)}
+.letter{background:radial-gradient(circle at 15% 20%,#b98d4a55 0 6%,transparent 18%),radial-gradient(circle at 85% 75%,#a87c3a44 0 7%,transparent 22%),radial-gradient(circle at 70% 10%,#c49a5738 0 5%,transparent 16%),linear-gradient(160deg,#f6e7c1,#ecd9a8 55%,#dfc48a);color:#3a2418;border:0;border-radius:2px;padding:34px 30px;animation:rise .8s ease-out;clip-path:polygon(2% 3%,12% 1%,28% 2.5%,45% .8%,62% 2%,80% 1%,97% 3%,99% 12%,97.5% 28%,99.5% 45%,98% 62%,99% 80%,97% 96%,82% 98.5%,65% 97%,48% 99%,30% 97.5%,14% 99%,3% 96%,1% 82%,2.5% 63%,.8% 45%,2% 28%,1% 12%);filter:drop-shadow(0 14px 24px #14304a33)}
 .letter h2{color:#3d0a00;text-shadow:0 1px 0 #c9a45c66;text-align:center;margin-top:0}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}}
 .flake,.pop{position:fixed;top:-20px;pointer-events:none;color:#fff;text-shadow:0 0 3px #7aa7c7;animation:fall linear infinite;z-index:2}
@@ -55,12 +56,13 @@ input,textarea{width:100%;font:500 1.05rem Nunito,system-ui,sans-serif;padding:1
 button{transition:transform .15s,box-shadow .15s,background-color .2s,border-color .2s}
 .o:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 4px 14px #0009}
 .o:active,.go:active{transform:translateY(1px) scale(.99)}
-.sel{box-shadow:0 0 0 3px #ff9e2c55,0 6px 18px #000a}
-.go{box-shadow:0 4px 0 #7a2d00,0 8px 20px #0009}
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ff9e2c33}
-h1{text-shadow:0 0 22px #ff6a0066,0 3px 0 #000;font-size:clamp(1.9rem,9vw,2.7rem);overflow-wrap:break-word}
-#scene{border:2px solid #ff6a0055;box-shadow:0 10px 40px #000c,inset 0 0 60px #000;filter:brightness(.72) contrast(1.12) sepia(.35) saturate(.85)}
-.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sel{box-shadow:0 0 0 3px #f2b84466,0 6px 18px #14304a22}
+.go{box-shadow:0 4px 0 var(--gold)}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2b84444}
+h1{font-size:clamp(1.9rem,9vw,2.7rem);overflow-wrap:break-word}
+#scene{border:2px solid var(--line);box-shadow:0 8px 28px #14304a1f}
+.bg{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body.spooky .bg{display:block}
 .bg span{position:absolute;filter:drop-shadow(0 6px 12px #000);opacity:.55}
 .bg .pumpkin{left:2%;bottom:3%;font-size:clamp(48px,10vw,96px)}
 .bg .moon{right:3%;top:2%;font-size:clamp(40px,8vw,72px);opacity:.35}
@@ -122,7 +124,7 @@ Which weather matches your soul?|Heavy rain|A foggy winter morning|Golden evenin
 const app=document.getElementById('app'),L=document.getElementById('lights'),S=document.getElementById('scene');
 let name='',i=-1,ans=[],note='',busy=false,opened=false;
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
-Q.forEach((q,n)=>{const b=el('i');b.style.setProperty('--c',['#ff6a00','#9b4dff','#7ac74f','#ff3355'][n%4]);L.append(b)});
+Q.forEach((q,n)=>{const b=el('i');b.style.setProperty('--c',['#e8434f','#f2b844','#3fbf7f','#4aa8ff'][n%4]);L.append(b)});
 
 function answers(){return Q.map((q,n)=>`${n+1}. ${q[0]}\n→ ${ans[n]||''}`).join('\n\n')}
 function saveResponses(){
@@ -156,13 +158,13 @@ function show(){
   add(btn('← Back','back',()=>go(-1)),el('h2',`${name}, leave a little note before you go`),f,btn('Wrap my gift 🎁','go',()=>go(1)));}
  else if(!opened){const g=el('div','','gift');g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label','Unwrap your gift');g.append(el('i','','box'),el('i','','lid'));
   g.onclick=()=>{if(busy)return;busy=true;blip(180);g.classList.add('open');
-   for(let n=0;n<40;n++){const p=el('span',n%2?'✦':'🎃','pop');p.style.left=Math.random()*96+'%';p.style.animationDelay=Math.random()+'s';document.body.append(p);setTimeout(()=>p.remove(),3800)}
+   for(let n=0;n<40;n++){const p=el('span',n%2?'✦':'❄','pop');p.style.left=Math.random()*96+'%';p.style.animationDelay=Math.random()+'s';document.body.append(p);setTimeout(()=>p.remove(),3800)}
    setTimeout(()=>scare(()=>{opened=true;show()}),900)};
   g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.click()}};
   add(el('h1','Santa wrapped something for you'),g,el('p','Tap the gift to unwrap it.'));}
  else ending(add,btn);
 }
-function mood(on){document.body.classList.toggle('spooky',on);document.querySelectorAll('.flake').forEach(f=>f.textContent=on?'🦇':'🎃')}
+function mood(on){document.body.classList.toggle('spooky',on);document.querySelectorAll('.flake').forEach(f=>f.textContent=on?'🦇':'❄')}
 function scare(done){
  mood(true);const o=el('div');o.id='scare';const m=scareVideo;
  m.onerror=()=>m.remove();
@@ -241,7 +243,7 @@ function hero(){
   fire.forEach((f,n)=>f.scale.y=1+(calm?0:Math.sin(k*9+n*2)*.15));
   R.render(sc,cam)})();
 }
-for(let n=0;n<22;n++){const f=el('span',['🦇','🎃','👻'][n%3],'flake');f.style.cssText=`left:${Math.random()*96}%;font-size:${8+Math.random()*12}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.append(f)}
+for(let n=0;n<22;n++){const f=el('span','❄','flake');f.style.cssText=`left:${Math.random()*96}%;font-size:${8+Math.random()*12}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.append(f)}
 show();hero();
 </script>
 </body>
